@@ -21,6 +21,7 @@
 - [Prerequisites](#-prerequisites)
 - [Installation & Setup](#-installation--setup)
 - [Usage](#-usage)
+- [Pretrained Weights](#-pretrained-weights)
 - [Configuration](#-configuration)
 - [Results](#-results)
 - [Related Work](#-related-work)
@@ -202,8 +203,34 @@ On Kaggle, upload a notebook, attach the dataset and enable a GPU.
 
 ## 💡 Usage
 
-1. Run `01_baseline.ipynb` and `02_psgr.ipynb` to train. Each saves its best checkpoint.
+1. Run `01_baseline.ipynb` and `02_psgr.ipynb` to train, or download the [pretrained weights](#-pretrained-weights).
 2. In `03_per_class_metrics.ipynb`, set `CKPT_BASE` and `CKPT_PSGR` to those checkpoints and run it.
+
+---
+
+## 📦 Pretrained Weights
+
+Trained checkpoints (PyTorch `state_dict`) are attached to the [v1.0.0 release](https://github.com/MNADITYA05/covid-ct-multiclass-segmentation/releases/tag/v1.0.0).
+
+| Model | File |
+|---|---|
+| Baseline | [best_attention_unet_baseline.pt](https://github.com/MNADITYA05/covid-ct-multiclass-segmentation/releases/download/v1.0.0/best_attention_unet_baseline.pt) |
+| PSGR + ASPP | [best_attention_unet_psgr.pt](https://github.com/MNADITYA05/covid-ct-multiclass-segmentation/releases/download/v1.0.0/best_attention_unet_psgr.pt) |
+
+```bash
+mkdir -p weights
+wget -P weights https://github.com/MNADITYA05/covid-ct-multiclass-segmentation/releases/download/v1.0.0/best_attention_unet_baseline.pt
+wget -P weights https://github.com/MNADITYA05/covid-ct-multiclass-segmentation/releases/download/v1.0.0/best_attention_unet_psgr.pt
+```
+
+To evaluate without retraining, set these in `03_per_class_metrics.ipynb` and run it:
+
+```python
+CKPT_BASE = 'weights/best_attention_unet_baseline.pt'
+CKPT_PSGR = 'weights/best_attention_unet_psgr.pt'
+```
+
+On Kaggle, upload the two files as a dataset (or download them with internet access enabled) and point the paths there.
 
 ---
 
