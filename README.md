@@ -324,7 +324,7 @@ Open an issue to discuss a change, then fork, branch and submit a pull request. 
 
 ## 📄 License
 
-No license has been chosen for this code yet, so default copyright applies. The datasets keep their own license terms.
+The code in this repository is released under the [MIT License](./LICENSE). The datasets keep their own license terms and are not covered by it.
 
 ---
 
